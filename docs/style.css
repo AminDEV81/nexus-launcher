@@ -6,11 +6,11 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Official Nexus Brand Colors */
-  --nexus-accent: #7c5cff;
-  --nexus-accent-hover: #8f72ff;
-  --nexus-accent-glow: rgba(124, 92, 255, 0.4);
-  --nexus-cyan: #00b4d8;
-  --nexus-cyan-glow: rgba(0, 180, 216, 0.35);
+  --nexus-accent: #4f46e5;
+  --nexus-accent-hover: #6366f1;
+  --nexus-accent-glow: rgba(79, 70, 229, 0.38);
+  --nexus-cyan: #0284c7;
+  --nexus-cyan-glow: rgba(2, 132, 199, 0.3);
 
   /* Light Theme Defaults */
   --bg-deep: #f8fafc;
@@ -18,32 +18,32 @@
   --bg-card: rgba(255, 255, 255, 0.88);
   --bg-card-hover: rgba(255, 255, 255, 0.98);
   --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-glow: rgba(124, 92, 255, 0.4);
+  --border-glow: rgba(14, 165, 233, 0.4);
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --spotlight-color: rgba(124, 92, 255, 0.07);
+  --spotlight-color: rgba(14, 165, 233, 0.07);
   --scrollbar-track: #f1f5f9;
   --scrollbar-thumb: #cbd5e1;
 }
 
 html.dark {
-  --nexus-cyan: #00f0ff;
-  --nexus-cyan-glow: rgba(0, 240, 255, 0.35);
+  --nexus-cyan: #00e5ff;
+  --nexus-cyan-glow: rgba(0, 229, 255, 0.35);
 
-  /* Dark Theme Obsidian */
-  --bg-deep: #06070c;
-  --bg-surface: #0d111b;
-  --bg-card: rgba(13, 17, 27, 0.85);
-  --bg-card-hover: rgba(20, 26, 40, 0.92);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(124, 92, 255, 0.5);
+  /* Dark Theme Midnight Navy-Slate */
+  --bg-deep: #070915;
+  --bg-surface: #111629;
+  --bg-card: rgba(17, 22, 41, 0.88);
+  --bg-card-hover: rgba(24, 32, 57, 0.94);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(14, 165, 233, 0.45);
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --spotlight-color: rgba(124, 92, 255, 0.1);
-  --scrollbar-track: #06070c;
-  --scrollbar-thumb: #1e2538;
+  --spotlight-color: rgba(14, 165, 233, 0.09);
+  --scrollbar-track: #070915;
+  --scrollbar-thumb: #1b2440;
 }
 
 * {
@@ -171,36 +171,37 @@ html:not(.dark) #bg-3d-canvas {
 html:not(.dark) .glass-panel {
   box-shadow:
     0 10px 30px -10px rgba(0, 0, 0, 0.07),
-    0 0 15px rgba(124, 92, 255, 0.05);
+    0 0 15px rgba(14, 165, 233, 0.06);
 }
 
 html.dark .glass-panel {
   box-shadow:
     0 20px 40px -15px rgba(0, 0, 0, 0.7),
-    0 0 25px rgba(124, 92, 255, 0.15);
+    0 0 25px rgba(14, 165, 233, 0.12);
 }
 
 .glass-panel:hover {
-  border-color: rgba(124, 92, 255, 0.4);
+  border-color: rgba(14, 165, 233, 0.35);
 }
 
 html:not(.dark) .glass-panel:hover {
   box-shadow:
     0 20px 40px -15px rgba(0, 0, 0, 0.12),
-    0 0 25px rgba(124, 92, 255, 0.12);
+    0 0 25px rgba(14, 165, 233, 0.12);
 }
 
 html.dark .glass-panel:hover {
   box-shadow:
     0 20px 40px -15px rgba(0, 0, 0, 0.7),
-    0 0 25px rgba(124, 92, 255, 0.2);
+    0 0 25px rgba(14, 165, 233, 0.16);
 }
 
-/* Theme Toggle Button */
+/* Theme Toggle Button & Header Action Controls */
 .theme-toggle-btn {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
   border-radius: 0.75rem;
   display: flex;
   align-items: center;
@@ -209,7 +210,11 @@ html.dark .glass-panel:hover {
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
   overflow: hidden;
   user-select: none;
 }
@@ -220,9 +225,40 @@ html:not(.dark) .theme-toggle-btn {
 }
 
 .theme-toggle-btn:hover {
-  border-color: var(--nexus-accent);
-  transform: scale(1.06);
-  box-shadow: 0 4px 15px -3px var(--nexus-accent-glow);
+  border-color: rgba(34, 211, 238, 0.55);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(34, 211, 238, 0.32);
+}
+
+html:not(.dark) .theme-toggle-btn:hover {
+  border-color: rgba(2, 132, 199, 0.5);
+  box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.22);
+}
+
+#lang-toggle-btn,
+.nexus-icon-btn,
+header a[aria-label='GitHub'] {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#lang-toggle-btn:hover,
+.nexus-icon-btn:hover,
+header a[aria-label='GitHub']:hover {
+  transform: translateY(-1px);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 6px 18px -4px rgba(34, 211, 238, 0.28);
+}
+
+html:not(.dark) #lang-toggle-btn:hover,
+html:not(.dark) .nexus-icon-btn:hover,
+html:not(.dark) header a[aria-label='GitHub']:hover {
+  border-color: rgba(2, 132, 199, 0.5);
+  box-shadow: 0 6px 18px -4px rgba(2, 132, 199, 0.2);
 }
 
 .theme-toggle-btn .sun-icon,
@@ -289,21 +325,22 @@ html:not(.dark) .theme-toggle-btn .moon-icon {
 
 /* Glowing Elements */
 .glow-text-purple {
-  text-shadow: 0 0 25px rgba(124, 92, 255, 0.6);
+  text-shadow: 0 0 25px rgba(99, 102, 241, 0.35);
 }
 
 .glow-text-cyan {
-  text-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+  text-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
 }
 
 /* BOLD, SOLID HERO BUTTONS (Thick, Prominent, Elevated) */
 .btn-hero-download {
-  background: linear-gradient(135deg, #7c5cff 0%, #6817ea 50%, #00d4ff 100%);
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #22d3ee 100%);
   position: relative;
   overflow: hidden;
+  border-radius: 0.875rem;
   border: 2px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 14px 35px -5px rgba(124, 92, 255, 0.65),
+    0 14px 35px -5px rgba(14, 165, 233, 0.4),
     inset 0 1px 2px rgba(255, 255, 255, 0.4);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -312,8 +349,8 @@ html:not(.dark) .theme-toggle-btn .moon-icon {
   transform: translateY(-3px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.5);
   box-shadow:
-    0 20px 45px -5px rgba(124, 92, 255, 0.8),
-    0 0 30px rgba(0, 240, 255, 0.5);
+    0 20px 45px -5px rgba(34, 211, 238, 0.55),
+    0 0 30px rgba(14, 165, 233, 0.45);
 }
 
 .btn-hero-download::after {
@@ -333,12 +370,13 @@ html:not(.dark) .theme-toggle-btn .moon-icon {
 }
 
 .btn-hero-linux {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 40%, #06b6d4 100%);
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #555bbd 100%);
   position: relative;
   overflow: hidden;
+  border-radius: 0.875rem;
   border: 2px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 14px 35px -5px rgba(245, 158, 11, 0.45),
+    0 14px 35px -5px rgba(79, 70, 229, 0.4),
     inset 0 1px 2px rgba(255, 255, 255, 0.4);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -347,8 +385,8 @@ html:not(.dark) .theme-toggle-btn .moon-icon {
   transform: translateY(-3px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.5);
   box-shadow:
-    0 20px 45px -5px rgba(245, 158, 11, 0.6),
-    0 0 30px rgba(6, 182, 212, 0.5);
+    0 20px 45px -5px rgba(99, 102, 241, 0.55),
+    0 0 30px rgba(79, 70, 229, 0.45);
 }
 
 .btn-hero-linux::after {
@@ -368,21 +406,22 @@ html:not(.dark) .theme-toggle-btn .moon-icon {
 }
 
 .btn-hero-github {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(19, 24, 44, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.875rem;
+  border: 2px solid rgba(56, 189, 248, 0.2);
   box-shadow:
     0 12px 30px -5px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-hero-github:hover {
   transform: translateY(-3px) scale(1.02);
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(124, 92, 255, 0.6);
-  box-shadow: 0 18px 40px -5px rgba(124, 92, 255, 0.35);
+  background: rgba(24, 32, 57, 0.94);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 40px -5px rgba(14, 165, 233, 0.3);
 }
 
 html:not(.dark) .btn-hero-github {
@@ -394,9 +433,9 @@ html:not(.dark) .btn-hero-github {
 
 html:not(.dark) .btn-hero-github:hover {
   background: rgba(15, 23, 42, 0.08);
-  border-color: rgba(124, 92, 255, 0.6);
-  box-shadow: 0 15px 35px -5px rgba(124, 92, 255, 0.25);
-  color: #7c5cff;
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.22);
+  color: #0284c7;
 }
 
 /* Ensure hero buttons fit gracefully on all viewports without clipping */
@@ -418,16 +457,28 @@ div:has(> .btn-hero-download) {
   overflow: visible !important;
 }
 
-/* Ensure size badge inside download button never squishes or clips */
-.btn-hero-download [data-role='download-size'] {
+/* Prevent pill-shaped buttons across all hero and primary CTA buttons */
+.btn-hero-download.rounded-full,
+.btn-hero-linux.rounded-full,
+.btn-hero-github.rounded-full,
+.btn-nexus-primary.rounded-full {
+  border-radius: 0.75rem !important;
+}
+
+/* Ensure size & format badges inside hero buttons never squish, clip, or turn pill-shaped */
+.btn-hero-download [data-role='download-size'],
+.btn-hero-github span:has(> [data-i18n='hero_github_badge']),
+.btn-hero-github span:has(> [data-i18n='cta_github_badge']) {
   flex-shrink: 0 !important;
   white-space: nowrap !important;
   display: inline-flex !important;
   align-items: center !important;
+  border-radius: 0.5rem !important;
 }
 
-/* Redesigned 'Select Format' badge with smooth Persian typography */
-button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']) {
+/* Redesigned 'Select Format' badge with smooth typography and clean rounded-lg rectangle */
+button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']),
+.btn-hero-linux span:has(> [data-i18n='linux_select_format']) {
   font-family:
     'Vazirmatn',
     -apple-system,
@@ -435,12 +486,17 @@ button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']) 
     'Segoe UI',
     Roboto,
     sans-serif !important;
-  background: rgba(0, 0, 0, 0.38) !important;
-  border: 1px solid rgba(252, 211, 77, 0.45) !important;
-  color: #fef3c7 !important;
+  background: rgba(30, 27, 75, 0.65) !important;
+  border: 1px solid rgba(165, 180, 252, 0.45) !important;
+  color: #e0e7ff !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.5rem !important;
   font-weight: 700 !important;
+}
+
+html[dir='ltr'] button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']),
+html[dir='ltr'] .btn-hero-linux span:has(> [data-i18n='linux_select_format']) {
+  font-family: var(--font-en) !important;
 }
 
 @media (min-width: 640px) and (max-width: 1240px) {
@@ -464,36 +520,87 @@ button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']) 
 
 /* Generic primary button */
 .btn-nexus-primary {
-  background: linear-gradient(135deg, #7c5cff 0%, #6817ea 50%, #00d4ff 100%);
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
   position: relative;
   overflow: hidden;
+  border-radius: 0.75rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow:
-    0 10px 25px -5px rgba(124, 92, 255, 0.5),
+    0 10px 25px -5px rgba(14, 165, 233, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .btn-nexus-primary:hover {
   transform: translateY(-2px) scale(1.01);
   box-shadow:
-    0 15px 35px -5px rgba(124, 92, 255, 0.7),
-    0 0 20px rgba(0, 240, 255, 0.35);
+    0 15px 35px -5px rgba(14, 165, 233, 0.55),
+    0 0 20px rgba(34, 211, 238, 0.35);
 }
 
-/* Floating Animations */
+/* Floating & Organic Animations */
 @keyframes float-gentle {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
 .animate-float {
-  animation: float-gentle 4s ease-in-out infinite;
+  animation: float-gentle var(--float-duration, 4.5s) ease-in-out var(--anim-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes float-ambient {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(3px, -6px, 0) rotate(0.4deg);
+  }
+  66% {
+    transform: translate3d(-3px, -3px, 0) rotate(-0.4deg);
+  }
+}
+
+.ambient-float {
+  animation: float-ambient var(--float-duration, 5s) ease-in-out var(--anim-delay, 0s) infinite;
+}
+
+/* Scroll-Reveal Transitions */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.glass-panel[data-reveal] {
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tilt-card[data-reveal].is-visible:hover {
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.15s ease-out,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease;
 }
 
 @keyframes pulse-ring {
@@ -573,46 +680,56 @@ button[onclick*='openLinuxModal'] span:has(> [data-i18n='linux_select_format']) 
 html.dark .app-mockup-frame {
   box-shadow:
     0 25px 70px -15px rgba(0, 0, 0, 0.95),
-    0 0 50px rgba(124, 92, 255, 0.2),
+    0 0 50px rgba(14, 165, 233, 0.18),
     inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
 html:not(.dark) .app-mockup-frame {
   box-shadow:
     0 25px 70px -15px rgba(15, 23, 42, 0.25),
-    0 0 50px rgba(124, 92, 255, 0.15),
+    0 0 50px rgba(14, 165, 233, 0.15),
     inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .mockup-nav-item.active {
-  background: rgba(124, 92, 255, 0.2);
-  color: #00f0ff;
-  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(14, 165, 233, 0.18);
+  color: #22d3ee;
+  border-color: rgba(34, 211, 238, 0.4);
 }
 
 /* Range Slider */
 input[type='range'] {
-  accent-color: #7c5cff;
+  accent-color: #0ea5e9;
 }
 
 input[type='range']::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #00f0ff;
+  background: #22d3ee;
   border: 2px solid #ffffff;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
 }
 
 input[type='range']::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #00f0ff;
+  background: #22d3ee;
   border: 2px solid #ffffff;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+}
+
+html:not(.dark) input[type='range']::-webkit-slider-thumb {
+  background: #0ea5e9;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
+}
+
+html:not(.dark) input[type='range']::-moz-range-thumb {
+  background: #0ea5e9;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
 }
 
 /* FAQ Accordion */
@@ -649,15 +766,60 @@ details[open] summary .faq-icon {
 
 @media (max-width: 640px) {
   .btn-hero-download,
+  .btn-hero-linux,
   .btn-hero-github {
     min-height: 52px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .ambient-float,
+  .animate-pulse-ring,
+  .wave-bar,
+  .spin-disc,
+  .animate-menu-slide,
+  .nexus-cta-shine::after {
+    animation: none !important;
+  }
+
+  .nexus-cta-shine::after,
+  .nexus-brand-mark::after {
+    display: none !important;
+  }
+
+  .nexus-cursor,
+  .nexus-cursor::before,
+  .nexus-cursor::after,
+  .nexus-cursor i {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+
+  [data-reveal],
+  [data-reveal].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
 /* Custom Sleek Scrollbar for Modal and Overlays */
 .modal-custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 240, 255, 0.4) transparent;
+  scrollbar-color: rgba(14, 165, 233, 0.4) transparent;
 }
 
 .modal-custom-scrollbar::-webkit-scrollbar {
@@ -671,13 +833,13 @@ details[open] summary .faq-icon {
 }
 
 .modal-custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.35);
+  background: rgba(14, 165, 233, 0.35);
   border-radius: 9999px;
-  border: 1px solid rgba(0, 240, 255, 0.15);
+  border: 1px solid rgba(34, 211, 238, 0.18);
 }
 
 .modal-custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 240, 255, 0.7);
+  background: rgba(34, 211, 238, 0.7);
 }
 
 /* ==========================================================================
@@ -696,17 +858,17 @@ html:not(.dark) body {
 }
 
 /* Headings in Light Mode */
-html:not(.dark) h1:not(.theme-exempt),
-html:not(.dark) h2:not(.theme-exempt),
-html:not(.dark) h3:not(.theme-exempt),
-html:not(.dark) h4:not(.theme-exempt),
-html:not(.dark) h5:not(.theme-exempt),
-html:not(.dark) h6:not(.theme-exempt) {
+html:not(.dark) h1:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *),
+html:not(.dark) h2:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *),
+html:not(.dark) h3:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *),
+html:not(.dark) h4:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *),
+html:not(.dark) h5:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *),
+html:not(.dark) h6:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *) {
   color: #0f172a !important;
 }
 
 /* Secondary/Body Text */
-html:not(.dark) p:not(.theme-exempt) {
+html:not(.dark) p:not(.theme-exempt):not(.app-mockup-frame):not(.app-mockup-frame *) {
   color: #334155 !important;
 }
 
@@ -720,21 +882,44 @@ html:not(.dark) .glass-panel {
 }
 
 html:not(.dark) .glass-panel:hover {
-  border-color: rgba(124, 92, 255, 0.45) !important;
-  box-shadow: 0 20px 40px -15px rgba(124, 92, 255, 0.16) !important;
+  border-color: rgba(14, 165, 233, 0.45) !important;
+  box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.16) !important;
 }
 
-/* Bento Inner Cards & Metric Boxes */
+/* Bento Inner Cards, Architecture Blocks & Metric Boxes */
+html:not(.dark) .glass-panel .bg-black\/30,
 html:not(.dark) .glass-panel .bg-black\/40,
-html:not(.dark) .glass-panel .bg-black\/50 {
-  background: rgba(15, 23, 42, 0.04) !important;
-  border-color: rgba(15, 23, 42, 0.08) !important;
+html:not(.dark) .glass-panel .bg-black\/50,
+html:not(.dark) .glass-panel .bg-black\/60,
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/80,
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/70,
+html:not(.dark) .glass-panel .bg-\[\#16163C\]\/50,
+html:not(.dark) .glass-panel .bg-indigo-950\/50 {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
+/* Nested Inner Items inside #f1f5f9 Boxes & #footprint Sub-cards */
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/80 .bg-white\/5,
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/80 .bg-white\/\[0\.03\],
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/80 .bg-white\/\[0\.04\],
+html:not(.dark) .glass-panel .bg-\[\#0b1020\]\/70 .bg-white\/5,
+html:not(.dark) .glass-panel .bg-\[\#16163C\]\/50 .bg-white\/5,
+html:not(.dark) .glass-panel .bg-indigo-950\/50 .bg-white\/5,
+html:not(.dark) #footprint .glass-panel .bg-\[\#0b1020\]\/70 {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+html:not(.dark) .glass-panel .bg-black\/30 .text-slate-300,
+html:not(.dark) .glass-panel .bg-black\/30 .text-slate-400,
 html:not(.dark) .glass-panel .bg-black\/40 .text-slate-300,
 html:not(.dark) .glass-panel .bg-black\/40 .text-slate-400,
 html:not(.dark) .glass-panel .bg-black\/50 .text-slate-300,
-html:not(.dark) .glass-panel .bg-black\/50 .text-slate-400 {
+html:not(.dark) .glass-panel .bg-black\/50 .text-slate-400,
+html:not(.dark) .glass-panel .bg-black\/60 .text-slate-300,
+html:not(.dark) .glass-panel .bg-black\/60 .text-slate-400 {
   color: #334155 !important;
 }
 
@@ -742,48 +927,162 @@ html:not(.dark) .glass-panel .bg-slate-800 {
   background: #e2e8f0 !important;
 }
 
-/* Bento Badges & Pills */
-html:not(.dark) .glass-panel .bg-white\/5 {
+/* Bento Badges, Pills & Architecture Highlights */
+html:not(.dark) .glass-panel .bg-white\/5,
+html:not(.dark) .glass-panel .bg-white\/\[0\.03\],
+html:not(.dark) .glass-panel .bg-white\/\[0\.04\] {
   background: rgba(15, 23, 42, 0.04) !important;
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
 
 html:not(.dark) .glass-panel .border-white\/5,
-html:not(.dark) .glass-panel .border-white\/10 {
+html:not(.dark) .glass-panel .border-white\/10,
+html:not(.dark) .glass-panel .border-white\/15,
+html:not(.dark) .glass-panel .border-white\/20 {
   border-color: rgba(15, 23, 42, 0.09) !important;
 }
 
-html:not(.dark) .glass-panel .text-slate-200 {
-  color: #1e293b !important;
-  font-weight: 600 !important;
+html:not(.dark)
+  .glass-panel
+  :is(.text-white, .text-slate-100, .text-slate-200):not(.btn-hero-download):not(
+    .btn-hero-linux
+  ):not(.btn-hero-github):not(.btn-nexus-primary):not(#btn-flush-ram):not(
+    button[onclick*='openLinuxModal']
+  ):not([class*='from-']):not(.btn-hero-download *):not(.btn-hero-linux *):not(
+    .btn-hero-github *
+  ):not(.btn-nexus-primary *):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not(
+    [class*='from-'] *
+  ) {
+  color: #0f172a !important;
 }
 
-html:not(.dark) .glass-panel .text-slate-300 {
+html:not(.dark)
+  .glass-panel
+  .text-slate-300:not(.btn-hero-download *):not(.btn-hero-linux *):not(.btn-hero-github *):not(
+    .btn-nexus-primary *
+  ):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not([class*='from-'] *) {
   color: #334155 !important;
 }
 
-html:not(.dark) .glass-panel .text-slate-400 {
-  color: #64748b !important;
+html:not(.dark)
+  .glass-panel
+  .text-slate-400:not(.btn-hero-download *):not(.btn-hero-linux *):not(.btn-hero-github *):not(
+    .btn-nexus-primary *
+  ):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not([class*='from-'] *) {
+  color: #475569 !important;
 }
 
-html:not(.dark) .glass-panel .text-emerald-300 {
-  color: #059669 !important;
+html:not(.dark)
+  .glass-panel
+  :is(.text-emerald-300, .text-emerald-400):not(.btn-hero-download *):not(.btn-hero-linux *):not(
+    .btn-hero-github *
+  ):not(.btn-nexus-primary *):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not(
+    [class*='from-'] *
+  ) {
+  color: #047857 !important;
   font-weight: 700 !important;
 }
 
-html:not(.dark) .glass-panel .text-purple-300 {
-  color: #7c3aed !important;
+html:not(.dark)
+  .glass-panel
+  :is(
+    .text-indigo-300,
+    .text-indigo-400,
+    .text-violet-300,
+    .text-violet-400,
+    .text-purple-300,
+    .text-purple-400
+  ):not(.btn-hero-download *):not(.btn-hero-linux *):not(.btn-hero-github *):not(
+    .btn-nexus-primary *
+  ):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not([class*='from-'] *) {
+  color: #4338ca !important;
   font-weight: 700 !important;
 }
 
-html:not(.dark) .glass-panel .text-cyan-300 {
-  color: #0284c7 !important;
+html:not(.dark)
+  .glass-panel
+  :is(.text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300, .text-sky-400):not(
+    .btn-hero-download *
+  ):not(.btn-hero-linux *):not(.btn-hero-github *):not(.btn-nexus-primary *):not(
+    #btn-flush-ram *
+  ):not(button[onclick*='openLinuxModal'] *):not([class*='from-'] *) {
+  color: #0369a1 !important;
   font-weight: 700 !important;
 }
 
-html:not(.dark) .glass-panel .text-amber-300 {
-  color: #d97706 !important;
+html:not(.dark)
+  .glass-panel
+  :is(.text-amber-300, .text-amber-400):not(.btn-hero-download *):not(.btn-hero-linux *):not(
+    .btn-hero-github *
+  ):not(.btn-nexus-primary *):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not(
+    [class*='from-'] *
+  ) {
+  color: #b45309 !important;
   font-weight: 700 !important;
+}
+
+html:not(.dark)
+  .glass-panel
+  :is(.text-teal-300, .text-teal-400):not(.btn-hero-download *):not(.btn-hero-linux *):not(
+    .btn-hero-github *
+  ):not(.btn-nexus-primary *):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not(
+    [class*='from-'] *
+  ) {
+  color: #0f766e !important;
+  font-weight: 700 !important;
+}
+
+html:not(.dark)
+  .glass-panel
+  :is(.text-pink-300, .text-pink-400):not(.btn-hero-download *):not(.btn-hero-linux *):not(
+    .btn-hero-github *
+  ):not(.btn-nexus-primary *):not(#btn-flush-ram *):not(button[onclick*='openLinuxModal'] *):not(
+    [class*='from-'] *
+  ) {
+  color: #db2777 !important;
+  font-weight: 700 !important;
+}
+
+/* Section Header Pills & Architecture Sections */
+html:not(.dark) #mockup > div:first-child .text-cyan-300,
+html:not(.dark) #features .text-sky-300,
+html:not(.dark) #features .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) #features .text-purple-300,
+html:not(.dark) #features .text-purple-400,
+html:not(.dark) #architecture .text-purple-300,
+html:not(.dark) #architecture .text-purple-400 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) #architecture .text-cyan-300,
+html:not(.dark) #architecture .text-cyan-400 {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) #architecture .text-emerald-300,
+html:not(.dark) #architecture .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) #architecture .bg-white\/5,
+html:not(.dark) #architecture .bg-white\/\[0\.03\],
+html:not(.dark) #architecture .bg-black\/40,
+html:not(.dark) #architecture .bg-black\/50 {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html:not(.dark) #architecture .text-white:not(.btn-nexus-primary):not(.btn-nexus-primary *),
+html:not(.dark) #architecture .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) #architecture .text-slate-300,
+html:not(.dark) #architecture .text-slate-400 {
+  color: #334155 !important;
 }
 
 /* RAM Savings Calculator */
@@ -792,12 +1091,17 @@ html:not(.dark) #games-slider {
 }
 
 html:not(.dark) #games-slider::-webkit-slider-thumb {
-  background: #7c5cff !important;
-  box-shadow: 0 2px 6px rgba(124, 92, 255, 0.4) !important;
+  background: #0ea5e9 !important;
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4) !important;
+}
+
+html:not(.dark) #games-slider::-moz-range-thumb {
+  background: #0ea5e9 !important;
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4) !important;
 }
 
 /* Navigation bar */
-html:not(.dark) nav {
+html:not(.dark) nav:not(.nexus-nav):not(.nexus-header-inner) {
   background: rgba(255, 255, 255, 0.88) !important;
   border-color: rgba(15, 23, 42, 0.08) !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
@@ -814,26 +1118,47 @@ html:not(.dark) section.border-y .text-slate-400 {
   font-weight: 600 !important;
 }
 
+html:not(.dark) section.border-y .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) section.border-y .text-violet-300,
+html:not(.dark) section.border-y .text-purple-400 {
+  color: #4f46e5 !important;
+}
+
+html:not(.dark) section.border-y .text-amber-400 {
+  color: #d97706 !important;
+}
+
+html:not(.dark) section.border-y .text-pink-400 {
+  color: #db2777 !important;
+}
+
+html:not(.dark) section.border-y .text-emerald-400 {
+  color: #059669 !important;
+}
+
 /* App Mockup Outer Frame */
 html:not(.dark) .app-mockup-frame {
-  background-color: #0c101a;
+  background-color: #070915;
   box-shadow:
     0 25px 65px -15px rgba(15, 23, 42, 0.18),
     0 0 0 1px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Floating Mockup Badges */
-html:not(.dark) .animate-float {
+html:not(.dark) #mockup .animate-float {
   background: rgba(255, 255, 255, 0.95) !important;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
 }
 
-html:not(.dark) .animate-float span[data-i18n='badge_floating_ram'] {
+html:not(.dark) #mockup .animate-float span[data-i18n='badge_floating_ram'] {
   color: #0284c7 !important;
 }
 
-html:not(.dark) .animate-float span[data-i18n='badge_floating_turbo'] {
-  color: #7c3aed !important;
+html:not(.dark) #mockup .animate-float span[data-i18n='badge_floating_turbo'] {
+  color: #4f46e5 !important;
 }
 
 /* System Specs Cards */
@@ -848,10 +1173,77 @@ html:not(.dark) #specs .text-white {
 }
 
 html:not(.dark) #specs .text-slate-400 {
-  color: #64748b !important;
+  color: #475569 !important;
 }
 
-/* Comparison Table */
+/* Footprint & CTA Soft Light Mode Gradient */
+html:not(.dark) #footprint .glass-panel,
+html:not(.dark) #download .glass-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 65%, #eef2ff 100%) !important;
+  border-color: rgba(14, 165, 233, 0.28) !important;
+}
+
+/* Comparison Section, Table & Cards */
+html:not(.dark) #comparison .text-cyan-300,
+html:not(.dark) #comparison .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) #comparison .text-purple-300,
+html:not(.dark) #comparison .text-purple-400 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) #comparison .text-emerald-300,
+html:not(.dark) #comparison .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) #comparison .text-amber-300,
+html:not(.dark) #comparison .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html:not(.dark) #comparison .text-rose-300,
+html:not(.dark) #comparison .text-rose-400 {
+  color: #be123c !important;
+}
+
+html:not(.dark) #comparison .bg-cyan-950\/40 {
+  background: rgba(224, 242, 254, 0.9) !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0369a1 !important;
+}
+
+html:not(.dark) #comparison .bg-white\/5,
+html:not(.dark) #comparison .bg-white\/\[0\.03\],
+html:not(.dark) #comparison .bg-black\/40,
+html:not(.dark) #comparison .bg-black\/50 {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html:not(.dark) #comparison .border-white\/5,
+html:not(.dark) #comparison .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html:not(.dark) #comparison .text-white:not(.btn-nexus-primary):not(.btn-nexus-primary *) {
+  color: #0f172a !important;
+}
+
+html:not(.dark) #comparison .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) #comparison .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) #comparison .text-slate-400 {
+  color: #475569 !important;
+}
+
 html:not(.dark) table {
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
@@ -865,9 +1257,22 @@ html:not(.dark) table th {
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
 
+html:not(.dark) table th.text-cyan-400 {
+  color: #0284c7 !important;
+}
+
 html:not(.dark) table th.text-slate-300,
 html:not(.dark) table th .text-slate-300 {
   color: #475569 !important;
+}
+
+html:not(.dark) #comparison table th.bg-\[\#112941\]\/70 {
+  background: rgba(224, 242, 254, 0.88) !important;
+  color: #0369a1 !important;
+}
+
+html:not(.dark) #comparison table td.bg-\[\#0d1c33\]\/40 {
+  background: rgba(240, 249, 255, 0.72) !important;
 }
 
 html:not(.dark) table tbody tr {
@@ -926,7 +1331,7 @@ html:not(.dark) details {
 }
 
 html:not(.dark) details:hover {
-  border-color: rgba(124, 92, 255, 0.35) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
 }
 
 html:not(.dark) details summary {
@@ -938,7 +1343,7 @@ html:not(.dark) details summary span {
 }
 
 html:not(.dark) details summary .faq-icon {
-  color: #7c5cff !important;
+  color: #0284c7 !important;
 }
 
 html:not(.dark) details p {
@@ -946,15 +1351,166 @@ html:not(.dark) details p {
   border-top-color: rgba(15, 23, 42, 0.06) !important;
 }
 
-/* CTA Section & Footer */
-html:not(.dark) #download .text-slate-400 {
-  color: #64748b !important;
+/* Contact Section Cards, Links, Icons & URLs in Light Mode */
+html:not(.dark) #contact .glass-panel,
+html:not(.dark) #contact a.glass-panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow:
+    0 10px 30px -10px rgba(15, 23, 42, 0.07),
+    0 0 1px rgba(15, 23, 42, 0.08) !important;
 }
 
-html:not(.dark) #download .btn-hero-github .bg-black\/35 {
+html:not(.dark) #contact .glass-panel:hover,
+html:not(.dark) #contact a.glass-panel:hover {
+  border-color: rgba(14, 165, 233, 0.45) !important;
+  box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.16) !important;
+}
+
+html:not(.dark) #contact .bg-\[\#0d111b\],
+html:not(.dark) #contact .bg-\[\#0c101a\],
+html:not(.dark) #contact .bg-\[\#121826\],
+html:not(.dark) #contact .bg-\[\#0d121c\] {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) #contact .bg-white\/5,
+html:not(.dark) #contact .bg-white\/\[0\.03\],
+html:not(.dark) #contact .bg-white\/\[0\.04\],
+html:not(.dark) #contact .bg-white\/\[0\.05\],
+html:not(.dark) #contact .bg-black\/30,
+html:not(.dark) #contact .bg-black\/40,
+html:not(.dark) #contact .bg-black\/50,
+html:not(.dark) #contact .bg-black\/60,
+html:not(.dark) #contact .bg-slate-900\/80,
+html:not(.dark) #contact .bg-slate-900\/60 {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) #contact .bg-cyan-950\/40 {
+  background: rgba(224, 242, 254, 0.85) !important;
+  border-color: rgba(2, 132, 199, 0.28) !important;
+}
+
+html:not(.dark) #contact .bg-purple-950\/40 {
+  background: rgba(224, 231, 255, 0.85) !important;
+  border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
+html:not(.dark) #contact .border-white\/5,
+html:not(.dark) #contact .border-white\/10,
+html:not(.dark) #contact .border-white\/15,
+html:not(.dark) #contact .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) #contact .border-cyan-500\/30,
+html:not(.dark) #contact .border-cyan-500\/40 {
+  border-color: rgba(2, 132, 199, 0.28) !important;
+}
+
+html:not(.dark) #contact .border-purple-500\/30,
+html:not(.dark) #contact .border-purple-500\/40 {
+  border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
+html:not(.dark) #contact .border-emerald-500\/30,
+html:not(.dark) #contact .border-emerald-500\/40 {
+  border-color: rgba(5, 150, 105, 0.28) !important;
+}
+
+html:not(.dark) #contact .border-amber-500\/30,
+html:not(.dark) #contact .border-amber-500\/40 {
+  border-color: rgba(217, 119, 6, 0.28) !important;
+}
+
+html:not(.dark) #contact .border-pink-500\/30,
+html:not(.dark) #contact .border-pink-500\/40 {
+  border-color: rgba(219, 39, 119, 0.28) !important;
+}
+
+html:not(.dark)
+  #contact
+  .text-white:not(.btn-nexus-primary):not(.btn-nexus-primary *):not([class*='from-']),
+html:not(.dark) #contact .text-slate-100,
+html:not(.dark) #contact .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) #contact .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) #contact .text-slate-400,
+html:not(.dark) #contact .text-slate-500 {
+  color: #475569 !important;
+}
+
+html:not(.dark) #contact .text-cyan-300,
+html:not(.dark) #contact .text-cyan-400,
+html:not(.dark) #contact .text-sky-300,
+html:not(.dark) #contact .text-sky-400,
+html:not(.dark) #contact .text-blue-300,
+html:not(.dark) #contact .text-blue-400 {
+  color: #0369a1 !important;
+}
+
+html:not(.dark) #contact .text-purple-300,
+html:not(.dark) #contact .text-purple-400 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) #contact .text-emerald-300,
+html:not(.dark) #contact .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) #contact .text-amber-300,
+html:not(.dark) #contact .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html:not(.dark) #contact .text-pink-300,
+html:not(.dark) #contact .text-pink-400 {
+  color: #be185d !important;
+}
+
+html:not(.dark) #contact .text-indigo-300,
+html:not(.dark) #contact .text-indigo-400 {
+  color: #4338ca !important;
+}
+
+html:not(.dark) #contact a:hover .text-cyan-300,
+html:not(.dark) #contact a:hover .text-cyan-400 {
+  color: #0c4a6e !important;
+}
+
+html:not(.dark) #contact a:hover .text-purple-300,
+html:not(.dark) #contact a:hover .text-purple-400 {
+  color: #3730a3 !important;
+}
+
+/* CTA Section & Footer */
+html:not(.dark) #download .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .btn-hero-github .bg-black\/35 {
   background: rgba(15, 23, 42, 0.08) !important;
-  border-color: rgba(124, 92, 255, 0.3) !important;
-  color: #7c5cff !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0369a1 !important;
+}
+
+html:not(.dark) .btn-hero-github .bg-sky-500\/15 {
+  background: rgba(14, 165, 233, 0.12) !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0369a1 !important;
+}
+
+html:not(.dark) .btn-hero-github .bg-sky-500\/15 .text-sky-400 {
+  color: #0284c7 !important;
 }
 
 html:not(.dark) footer {
@@ -971,10 +1527,28 @@ html:not(.dark) footer .text-slate-400 {
 }
 
 /* Linux Download Modal in Light Mode */
-html:not(.dark) #linux-download-modal .bg-\[\#0b0e17\] {
+html:not(.dark) #linux-download-modal .bg-\[\#0b0e17\],
+html:not(.dark) #linux-download-modal .bg-\[\#0c1122\] {
   background: #ffffff !important;
-  border-color: rgba(124, 92, 255, 0.35) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
   box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.25) !important;
+}
+
+html:not(.dark) #linux-download-modal .bg-\[\#080c18\]\/85 {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) #linux-download-modal .bg-indigo-950\/50 {
+  background: #eef2ff !important;
+  border-color: rgba(79, 70, 229, 0.28) !important;
+  color: #4338ca !important;
+}
+
+html:not(.dark) #linux-download-modal .bg-cyan-950\/40 {
+  background: #ecfeff !important;
+  border-color: rgba(6, 182, 212, 0.3) !important;
+  color: #0369a1 !important;
 }
 
 html:not(.dark) #linux-download-modal h3,
@@ -995,6 +1569,38 @@ html:not(.dark) #linux-download-modal .text-slate-400 {
   color: #64748b !important;
 }
 
+html:not(.dark)
+  #linux-download-modal
+  :is(.text-cyan-300, .text-cyan-400, .text-sky-300):not(.bg-black\/40):not(.bg-black\/50):not(
+    .bg-black\/40 *
+  ):not(.bg-black\/50 *):not(.btn-nexus-primary *) {
+  color: #0369a1 !important;
+}
+
+html:not(.dark)
+  #linux-download-modal
+  :is(.text-indigo-300, .text-indigo-400):not(.bg-black\/40):not(.bg-black\/50):not(
+    .bg-black\/40 *
+  ):not(.bg-black\/50 *):not(.btn-nexus-primary *) {
+  color: #4338ca !important;
+}
+
+html:not(.dark)
+  #linux-download-modal
+  :is(.text-emerald-300, .text-emerald-400):not(.bg-black\/40):not(.bg-black\/50):not(
+    .bg-black\/40 *
+  ):not(.bg-black\/50 *):not(.btn-nexus-primary *) {
+  color: #047857 !important;
+}
+
+html:not(.dark)
+  #linux-download-modal
+  :is(.text-amber-300, .text-amber-400):not(.bg-black\/40):not(.bg-black\/50):not(
+    .bg-black\/40 *
+  ):not(.bg-black\/50 *):not(.btn-nexus-primary *) {
+  color: #b45309 !important;
+}
+
 html:not(.dark) #linux-download-modal button[aria-label='بستن'] {
   background: #f1f5f9 !important;
   color: #475569 !important;
@@ -1013,7 +1619,7 @@ html:not(.dark) #linux-download-modal .bg-white\/\[0\.03\] {
 
 html:not(.dark) #linux-download-modal .bg-white\/\[0\.03\]:hover {
   background: #f1f5f9 !important;
-  border-color: rgba(124, 92, 255, 0.4) !important;
+  border-color: rgba(14, 165, 233, 0.4) !important;
 }
 
 html:not(.dark) #linux-download-modal a.bg-white\/10 {
@@ -1025,8 +1631,8 @@ html:not(.dark) #linux-download-modal a.bg-white\/10 {
 
 html:not(.dark) #linux-download-modal a.bg-white\/10:hover {
   background: #f1f5f9 !important;
-  border-color: #7c5cff !important;
-  color: #7c5cff !important;
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
 }
 
 html:not(.dark) #linux-download-modal a.bg-white\/10 span {
@@ -1042,9 +1648,12 @@ html:not(.dark) #linux-download-modal .bg-black\/50,
 html:not(.dark) #linux-download-modal .bg-black\/40 {
   background: #0f172a !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #38bdf8 !important;
 }
 
-html:not(.dark) #linux-download-modal .bg-black\/50 span.truncate {
+html:not(.dark) #linux-download-modal .bg-black\/50 span.truncate,
+html:not(.dark) #linux-download-modal .bg-black\/40.text-cyan-300,
+html:not(.dark) #linux-download-modal .bg-black\/40 .text-cyan-300 {
   color: #38bdf8 !important;
 }
 
@@ -1057,4 +1666,462 @@ html:not(.dark) #linux-download-modal .bg-black\/50 button {
 html:not(.dark) #linux-download-modal .bg-black\/50 button:hover {
   background: rgba(255, 255, 255, 0.25) !important;
   color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Tactical HUD, Header Chrome, Brand Hover, Shimmer CTA & Custom Reticle
+   ========================================================================== */
+
+/* 1. Custom Tactical Cursor Reticle */
+.nexus-cursor {
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease;
+}
+
+.nexus-cursor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(129, 140, 248, 0.8);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+html:not(.dark) .nexus-cursor::before {
+  border-color: rgba(79, 70, 229, 0.65);
+}
+
+.nexus-cursor i {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+html:not(.dark) .nexus-cursor i {
+  background: #0284c7;
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.5);
+}
+
+.nexus-cursor::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  background:
+    linear-gradient(#22d3ee, #22d3ee) center top / 1.5px 6px no-repeat,
+    linear-gradient(#22d3ee, #22d3ee) center bottom / 1.5px 6px no-repeat,
+    linear-gradient(#818cf8, #818cf8) left center / 6px 1.5px no-repeat,
+    linear-gradient(#818cf8, #818cf8) right center / 6px 1.5px no-repeat;
+  opacity: 0.9;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html:not(.dark) .nexus-cursor::after {
+  background:
+    linear-gradient(#0284c7, #0284c7) center top / 1.5px 6px no-repeat,
+    linear-gradient(#0284c7, #0284c7) center bottom / 1.5px 6px no-repeat,
+    linear-gradient(#4f46e5, #4f46e5) left center / 6px 1.5px no-repeat,
+    linear-gradient(#4f46e5, #4f46e5) right center / 6px 1.5px no-repeat;
+  opacity: 0.85;
+}
+
+.nexus-cursor.hot {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+}
+
+.nexus-cursor.hot::before {
+  border-color: #22d3ee;
+  background-color: rgba(34, 211, 238, 0.11);
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.42),
+    inset 0 0 12px rgba(34, 211, 238, 0.16);
+}
+
+html:not(.dark) .nexus-cursor.hot::before {
+  border-color: #0284c7;
+  background-color: rgba(14, 165, 233, 0.11);
+  box-shadow:
+    0 0 16px rgba(2, 132, 199, 0.28),
+    inset 0 0 10px rgba(14, 165, 233, 0.12);
+}
+
+.nexus-cursor.hot::after {
+  opacity: 1;
+}
+
+.nexus-cursor.is-down::before {
+  transform: scale(0.86);
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor summary,
+html.has-custom-cursor [role='button'] {
+  cursor: none;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: auto !important;
+}
+
+html.has-custom-cursor .nexus-cursor {
+  opacity: 1;
+}
+
+/* 2. Subtle Viewport Corner Brackets */
+.nexus-hud {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.nexus-hud .c {
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(56, 189, 248, 0.35);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.3s ease;
+}
+
+html:not(.dark) .nexus-hud .c {
+  border-color: rgba(2, 132, 199, 0.32);
+}
+
+.nexus-hud .c1,
+.nexus-hud .c.tl {
+  top: 52px;
+  left: 14px;
+  right: auto;
+  bottom: auto;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.nexus-hud .c2,
+.nexus-hud .c.tr {
+  top: 52px;
+  right: 14px;
+  left: auto;
+  bottom: auto;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.nexus-hud .c3,
+.nexus-hud .c.bl {
+  bottom: 14px;
+  left: 14px;
+  top: auto;
+  right: auto;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.nexus-hud .c4,
+.nexus-hud .c.br {
+  bottom: 14px;
+  right: 14px;
+  top: auto;
+  left: auto;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+@media (max-width: 639px) {
+  .nexus-hud {
+    display: none;
+  }
+}
+
+/* 3. Top Header Glass Transition & Stacked Brand Logo */
+.nexus-top-header {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nexus-top-header::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 9, 21, 0.82) 0%,
+    rgba(7, 9, 21, 0.42) 55%,
+    transparent 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+html:not(.dark) .nexus-top-header::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 250, 252, 0.88) 0%,
+    rgba(248, 250, 252, 0.45) 55%,
+    transparent 100%
+  );
+}
+
+.nexus-top-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.nexus-header-inner {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nexus-top-header.is-scrolled .nexus-header-inner {
+  background-color: rgba(11, 16, 33, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(56, 189, 248, 0.08);
+}
+
+html:not(.dark) .nexus-top-header.is-scrolled .nexus-header-inner {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(2, 132, 199, 0.22);
+  box-shadow:
+    0 14px 32px -14px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.nexus-top-header.is-scrolled:not(:has(.nexus-header-inner)) {
+  background-color: rgba(11, 16, 33, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+html:not(.dark) .nexus-top-header.is-scrolled:not(:has(.nexus-header-inner)) {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+/* Stacked Brand Logo & Hover Reactions */
+.nexus-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  line-height: 1.1;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nexus-brand:hover {
+  transform: translateY(-1px);
+}
+
+.nexus-brand-mark {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.nexus-brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 62%
+  );
+  transform: translateX(-100%) rotate(12deg);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.nexus-brand:hover .nexus-brand-mark::after {
+  transform: translateX(100%) rotate(12deg);
+}
+
+.nexus-brand:hover .nexus-brand-mark {
+  transform: scale(1.07);
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow:
+    0 0 20px rgba(34, 211, 238, 0.38),
+    inset 0 0 10px rgba(99, 102, 241, 0.25);
+}
+
+html:not(.dark) .nexus-brand:hover .nexus-brand-mark {
+  border-color: rgba(2, 132, 199, 0.65);
+  box-shadow:
+    0 0 18px rgba(2, 132, 199, 0.28),
+    inset 0 0 10px rgba(79, 70, 229, 0.16);
+}
+
+.nexus-brand-wordmark {
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+html.dark .nexus-brand:hover .nexus-brand-wordmark,
+.nexus-brand:hover .nexus-brand-wordmark {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+}
+
+html:not(.dark) .nexus-brand:hover .nexus-brand-wordmark {
+  color: #0284c7 !important;
+  text-shadow: 0 0 14px rgba(2, 132, 199, 0.26);
+}
+
+.nexus-brand-sub {
+  transition: color 0.25s ease;
+}
+
+html.dark .nexus-brand:hover .nexus-brand-sub,
+.nexus-brand:hover .nexus-brand-sub {
+  color: #e2e8f0 !important;
+}
+
+html:not(.dark) .nexus-brand:hover .nexus-brand-sub {
+  color: #0f172a !important;
+}
+
+/* Nav Links */
+.nexus-nav-link {
+  border: 1px solid transparent;
+  transition:
+    color 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.nexus-nav-link:hover,
+.nexus-nav-link.is-active {
+  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html:not(.dark) .nexus-nav-link:hover,
+html:not(.dark) .nexus-nav-link.is-active {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(2, 132, 199, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 4. Periodic Shimmer CTA Sweep */
+.nexus-cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.nexus-cta-shine::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg) translateX(-160%);
+  animation: nexus-shine 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes nexus-shine {
+  0%,
+  68% {
+    transform: skewX(-20deg) translateX(-160%);
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  92% {
+    transform: skewX(-20deg) translateX(420%);
+    opacity: 1;
+  }
+  100% {
+    transform: skewX(-20deg) translateX(420%);
+    opacity: 0;
+  }
+}
+
+.btn-nexus-primary.nexus-cta-shine:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 18px 38px -6px rgba(14, 165, 233, 0.6),
+    0 0 26px rgba(34, 211, 238, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+html:not(.dark) .btn-nexus-primary.nexus-cta-shine:hover {
+  box-shadow:
+    0 16px 34px -6px rgba(2, 132, 199, 0.45),
+    0 0 22px rgba(14, 165, 233, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
